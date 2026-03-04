@@ -75,7 +75,18 @@ const HistoryPage: React.FC = () => {
     try {
       await createExpense(data);
       setIsModalOpen(false);
-      fetchExpenses();
+
+      // Navigate to the page showing the newly added expense's date
+      // Also good to add toast message here :)
+      const [expenseYear, expenseMonth] = data.date.split("-").map(Number);
+
+      if (expenseYear !== selectedYear || expenseMonth !== selectedMonth) {
+        setSelectedYear(expenseYear);
+        setSelectedMonth(expenseMonth);
+        updateURL(expenseYear, expenseMonth);
+      } else {
+        fetchExpenses();
+      }
     } catch (error) {
       console.error("Error creating expense:", error);
       throw error;
