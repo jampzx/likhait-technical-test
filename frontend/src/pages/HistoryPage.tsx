@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 import { getExpenses, createExpense, createCategory } from "../services/api";
 import { Expense, ExpenseFormData, CategoryFormData } from "../types";
 import YearNavigation from "../components/YearNavigation";
@@ -88,6 +89,7 @@ const HistoryPage: React.FC = () => {
     try {
       await createCategory(data);
       setIsCategoryModalOpen(false);
+      toast.success(`Category "${data.name}" created successfully!`);
       // Category list will be refreshed when ExpenseForm fetches categories
     } catch (error) {
       console.error("Error creating category:", error);
@@ -167,7 +169,10 @@ const HistoryPage: React.FC = () => {
           />
         </div>
         <div style={buttonGroupStyle}>
-          <Button variant="secondary" onClick={() => setIsCategoryModalOpen(true)}>
+          <Button
+            variant="secondary"
+            onClick={() => setIsCategoryModalOpen(true)}
+          >
             Add Category
           </Button>
           <Button variant="primary" onClick={() => setIsExpenseModalOpen(true)}>
